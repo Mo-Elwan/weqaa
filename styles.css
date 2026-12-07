@@ -1,0 +1,1528 @@
+/* ==========================================================================
+   الهوية البصرية المعتمدة لمنصة نما (MEWA) ومركز وقاء
+   الألوان والخطوط مستخرجة من أنماط منصة نما الرسمية (naama.sa)
+   ========================================================================== */
+
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("./assets/fonts/IBMPlexSansArabic-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("./assets/fonts/IBMPlexSansArabic-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("./assets/fonts/IBMPlexSansArabic-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("./assets/fonts/IBMPlexSansArabic-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("./assets/fonts/IBMPlexSansArabic-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* خطوط نما الرسمية */
+  --naama-font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+
+  /* ألوان الهوية المعتمدة (naama.sa) */
+  --naama-primary: #1B8354;
+  --naama-primary-hover: #067647;
+  --naama-primary-dark: #074D31;
+  --naama-primary-deep: #145731;
+  --naama-accent-green: #008941;
+
+  /* خلفيات الأسطح */
+  --bg-page: #FFFFFF;
+  --bg-mint-25: #F7FDF9;
+  --bg-mint-50: #F3FCF6;
+  --bg-mint-100: #E8F5EE;
+  --bg-neutral-50: #F9FAFB;
+  --bg-neutral-100: #F3F4F6;
+  --bg-dark: #1F2A37;
+  --bg-darker: #0D121C;
+
+  /* النصوص والحدود */
+  --text-default: #161616;
+  --text-paragraph: #384250;
+  --text-secondary: #6C737F;
+  --border-neutral: #D2D6DB;
+  --border-light: #E5E7EB;
+
+  /* ألوان مساندة للتكامل والحالات */
+  --integration-blue: #2A5AA2;
+  --integration-blue-bg: #EEF4FF;
+  --amber-warn: #B45309;
+  --amber-bg: #FEF3C7;
+  --purple-phase: #5B21B6;
+  --purple-bg: #F3E8FF;
+
+  /* ظلال ومسافات */
+  --shadow-sm: 0 1px 2px rgba(13, 18, 28, 0.05);
+  --shadow-md: 0 6px 18px rgba(13, 18, 28, 0.06);
+  --shadow-lg: 0 14px 32px rgba(7, 77, 49, 0.08);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--naama-font);
+  color: var(--text-paragraph);
+  background-color: var(--bg-page);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, h5 {
+  margin: 0;
+  color: var(--text-default);
+  line-height: 1.35;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--naama-primary);
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--naama-font);
+  cursor: pointer;
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* ==========================================================================
+   الشريط العلوي الرسمي (Header)
+   ========================================================================== */
+.top-gov-bar {
+  background-color: var(--naama-primary-dark);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  padding: 6px 0;
+}
+
+.top-gov-bar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.gov-badge-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.95;
+}
+
+.gov-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #60B87C;
+  display: inline-block;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+}
+
+.brand-cluster {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.brand-logo-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-img {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.logo-img.weqaa {
+  height: 42px;
+}
+
+.logo-img.naama {
+  height: 38px;
+}
+
+.logo-divider {
+  width: 1px;
+  height: 30px;
+  background-color: var(--border-neutral);
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.nav-link {
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-paragraph);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background-color: var(--bg-mint-100);
+  color: var(--naama-primary-dark);
+  font-weight: 600;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background-color: var(--naama-primary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background-color: var(--naama-primary-hover);
+  box-shadow: 0 4px 12px rgba(27, 131, 84, 0.24);
+}
+
+.btn-outline {
+  background-color: #FFFFFF;
+  color: var(--naama-primary-dark);
+  border-color: var(--border-neutral);
+}
+
+.btn-outline:hover {
+  background-color: var(--bg-mint-25);
+  border-color: var(--naama-primary);
+}
+
+/* ==========================================================================
+   شريط التنقل في وضع العرض التقديمي (Presentation Mode)
+   ========================================================================== */
+.presentation-controls {
+  display: none;
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  background: var(--bg-dark);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  border-radius: 999px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  align-items: center;
+  gap: 14px;
+}
+
+body.presentation-mode .presentation-controls {
+  display: flex;
+}
+
+body.presentation-mode .slide-section {
+  display: none;
+  min-height: calc(100vh - 110px);
+  padding-top: 36px;
+  padding-bottom: 120px;
+}
+
+body.presentation-mode .slide-section.active-slide {
+  display: block;
+  animation: fadeSlide 0.28s ease;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pres-btn {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.pres-btn:hover:not(:disabled) {
+  background: var(--naama-primary);
+}
+
+.pres-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pres-counter {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #E5E7EB;
+  min-width: 90px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   القسم الأول: الغلاف التنفيذي (Hero Section)
+   ========================================================================== */
+.slide-section {
+  padding: 64px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.hero-section {
+  background: linear-gradient(135deg, var(--bg-mint-50) 0%, #FFFFFF 55%, var(--bg-mint-25) 100%);
+  padding: 56px 0 64px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(27, 131, 84, 0.08) 1px, transparent 1px);
+  background-size: 26px 26px;
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--bg-mint-100);
+  color: var(--naama-primary-dark);
+  border: 1px solid rgba(27, 131, 84, 0.25);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.hero-title {
+  font-size: clamp(1.75rem, 3vw, 2.55rem);
+  font-weight: 700;
+  color: var(--text-default);
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+}
+
+.hero-title span {
+  color: var(--naama-primary);
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-paragraph);
+  margin-bottom: 24px;
+  max-width: 680px;
+}
+
+.scope-callout {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-right: 4px solid var(--naama-primary);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  font-size: 0.9rem;
+  color: var(--text-paragraph);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 26px;
+}
+
+.scope-callout strong {
+  color: var(--naama-primary-dark);
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.kpi-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--naama-primary);
+}
+
+.kpi-card.highlight {
+  background: var(--naama-primary-dark);
+  color: #FFFFFF;
+  border-color: var(--naama-primary-dark);
+}
+
+.kpi-card.highlight .kpi-value,
+.kpi-card.highlight .kpi-label,
+.kpi-card.highlight .kpi-sub {
+  color: #FFFFFF;
+}
+
+.kpi-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--naama-primary);
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+
+.kpi-label {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text-default);
+  margin-bottom: 4px;
+}
+
+.kpi-sub {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   عناوين الأقسام الموحدة
+   ========================================================================== */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.section-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--naama-primary);
+  background: var(--bg-mint-100);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--text-default);
+}
+
+.section-desc {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  max-width: 680px;
+  margin-top: 6px;
+}
+
+.bg-mint-section {
+  background-color: var(--bg-mint-25);
+}
+
+.bg-neutral-section {
+  background-color: var(--bg-neutral-50);
+}
+
+/* ==========================================================================
+   الاختصاص والمرجعية النظامية
+   ========================================================================== */
+.mandate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.mandate-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mandate-card.weqaa-focus {
+  border: 2px solid var(--naama-primary);
+  background: linear-gradient(180deg, var(--bg-mint-50) 0%, #FFFFFF 35%);
+  box-shadow: var(--shadow-lg);
+}
+
+.mandate-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mandate-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg-mint-100);
+  color: var(--naama-primary-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.badge-green {
+  background: var(--bg-mint-100);
+  color: var(--naama-primary-dark);
+}
+
+.badge-blue {
+  background: var(--integration-blue-bg);
+  color: var(--integration-blue);
+}
+
+.badge-amber {
+  background: var(--amber-bg);
+  color: var(--amber-warn);
+}
+
+.badge-purple {
+  background: var(--purple-bg);
+  color: var(--purple-phase);
+}
+
+.badge-gray {
+  background: var(--bg-neutral-100);
+  color: var(--text-paragraph);
+}
+
+.clean-list {
+  margin: 0;
+  padding-inline-start: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.weqaa-pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.pillar-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-top: 3px solid var(--naama-primary);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.pillar-num {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--naama-primary);
+  margin-bottom: 6px;
+}
+
+.pillar-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-default);
+  margin-bottom: 6px;
+}
+
+.pillar-text {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   تحليل الفجوة (الوضع الراهن مقابل المستهدف)
+   ========================================================================== */
+.gap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.gap-box {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  box-shadow: var(--shadow-sm);
+}
+
+.gap-box.target {
+  border-color: var(--naama-primary);
+  background: var(--bg-mint-25);
+}
+
+.gap-box-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.gap-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--border-light);
+}
+
+.gap-item:last-child {
+  border-bottom: none;
+}
+
+.gap-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.gap-dot.current {
+  background: var(--bg-neutral-100);
+  color: var(--text-paragraph);
+}
+
+.gap-dot.future {
+  background: var(--naama-primary);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   رحلة المبيد التفاعلية (5 مراحل)
+   ========================================================================== */
+.stages-stepper {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.stage-tab {
+  background: #FFFFFF;
+  border: 1px solid var(--border-neutral);
+  border-radius: var(--radius-md);
+  padding: 16px 14px;
+  text-align: right;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.stage-tab:hover {
+  border-color: var(--naama-primary);
+  background: var(--bg-mint-25);
+}
+
+.stage-tab.active {
+  background: var(--naama-primary-dark);
+  border-color: var(--naama-primary-dark);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-md);
+}
+
+.stage-step-num {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--naama-primary);
+  margin-bottom: 4px;
+}
+
+.stage-tab.active .stage-step-num {
+  color: #60B87C;
+}
+
+.stage-step-name {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-default);
+  margin-bottom: 6px;
+}
+
+.stage-tab.active .stage-step-name {
+  color: #FFFFFF;
+}
+
+.stage-step-owner {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.stage-tab.active .stage-step-owner {
+  color: #D1FAE5;
+}
+
+.stage-detail-panel {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 28px;
+}
+
+.stage-detail-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.stage-flow-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-mint-25);
+  border: 1px solid rgba(27, 131, 84, 0.2);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.flow-node {
+  background: #FFFFFF;
+  border: 1px solid var(--border-neutral);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-default);
+}
+
+.flow-arrow {
+  color: var(--naama-primary);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.stage-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.stage-meta-card {
+  background: var(--bg-neutral-50);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  border: 1px solid var(--border-light);
+}
+
+.stage-meta-card h4 {
+  font-size: 0.86rem;
+  color: var(--naama-primary-dark);
+  margin-bottom: 8px;
+}
+
+.stage-meta-card p,
+.stage-meta-card li {
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   مخطط تدفق البيانات العام (Architecture Visual)
+   ========================================================================== */
+.architecture-board {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.arch-lanes {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+  margin-top: 16px;
+}
+
+.arch-column {
+  background: var(--bg-neutral-50);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.arch-column.center-weqaa {
+  background: var(--bg-mint-50);
+  border: 2px solid var(--naama-primary);
+}
+
+.arch-col-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--naama-primary-dark);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-light);
+  text-align: center;
+}
+
+.arch-node {
+  background: #FFFFFF;
+  border: 1px solid var(--border-neutral);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+
+.arch-node strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--text-default);
+  margin-bottom: 3px;
+}
+
+.arch-node span {
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+  display: block;
+}
+
+/* ==========================================================================
+   جداول مصفوفة التكامل والمصادر
+   ========================================================================== */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.filter-btn {
+  background: #FFFFFF;
+  border: 1px solid var(--border-neutral);
+  color: var(--text-paragraph);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--naama-primary);
+  color: var(--naama-primary-dark);
+}
+
+.filter-btn.active {
+  background: var(--naama-primary);
+  border-color: var(--naama-primary);
+  color: #FFFFFF;
+}
+
+.table-wrapper {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  overflow-x: auto;
+  box-shadow: var(--shadow-sm);
+}
+
+.exec-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 780px;
+}
+
+.exec-table th {
+  background: var(--naama-primary-dark);
+  color: #FFFFFF;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: right;
+  padding: 14px 16px;
+}
+
+.exec-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 0.87rem;
+  vertical-align: top;
+}
+
+.exec-table tbody tr:hover {
+  background-color: var(--bg-mint-25);
+}
+
+.exec-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ==========================================================================
+   بطاقات الخدمات الإلكترونية (بأسلوب منصة نما من الصورة المرفقة)
+   ========================================================================== */
+.services-group-block {
+  margin-top: 26px;
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  background: var(--bg-neutral-50);
+}
+
+.services-group-block.weqaa-group {
+  background: var(--bg-mint-25);
+  border-color: rgba(27, 131, 84, 0.25);
+}
+
+.services-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.services-group-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.services-group-logo {
+  height: 30px;
+  width: auto;
+  object-fit: contain;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.naama-service-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.naama-service-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--naama-primary);
+}
+
+.card-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.naama-icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg-mint-100);
+  color: var(--naama-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-default);
+  margin-bottom: 6px;
+}
+
+.service-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.naama-tag {
+  font-size: 0.74rem;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--bg-neutral-100);
+  color: var(--text-paragraph);
+  font-weight: 500;
+}
+
+.card-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-light);
+}
+
+.naama-card-btn {
+  background-color: var(--naama-primary);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.naama-card-btn:hover {
+  background-color: var(--naama-primary-hover);
+}
+
+/* ==========================================================================
+   خارطة طريق الإطلاق (MVP Roadmap)
+   ========================================================================== */
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.roadmap-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.roadmap-card.mvp {
+  border-top: 5px solid var(--naama-primary);
+  background: linear-gradient(180deg, var(--bg-mint-50) 0%, #FFFFFF 30%);
+}
+
+.roadmap-card.phase2 {
+  border-top: 5px solid var(--integration-blue);
+}
+
+.roadmap-card.phase3 {
+  border-top: 5px solid var(--purple-phase);
+}
+
+.roadmap-kpi-box {
+  margin-top: auto;
+  background: var(--bg-neutral-50);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 0.83rem;
+}
+
+/* ==========================================================================
+   القرارات المطلوبة والمصادر + الفوتر
+   ========================================================================== */
+.asks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.ask-card {
+  background: var(--bg-dark);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 22px;
+}
+
+.ask-card h4 {
+  color: #60B87C;
+  font-size: 0.98rem;
+  margin-bottom: 8px;
+}
+
+.ask-card p {
+  color: #E5E7EB;
+  font-size: 0.87rem;
+}
+
+.site-footer {
+  background: var(--bg-darker);
+  color: #D2D6DB;
+  padding: 36px 0;
+  font-size: 0.85rem;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.footer-logos {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-logo-pill {
+  background: #FFFFFF;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-logo-weqaa {
+  height: 36px;
+  width: auto;
+}
+
+/* ==========================================================================
+   نافذة تفاصيل الخدمة (Modal)
+   ========================================================================== */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(13, 18, 28, 0.55);
+  z-index: 300;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-dialog {
+  background: #FFFFFF;
+  border-radius: var(--radius-lg);
+  max-width: 640px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 28px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
+  position: relative;
+}
+
+.modal-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background: var(--bg-neutral-100);
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-default);
+}
+
+/* ==========================================================================
+   التجاوب مع الشاشات والطباعة
+   ========================================================================== */
+@media (max-width: 1180px) {
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    border-top: 1px solid var(--border-light);
+    padding-top: 8px;
+  }
+
+  .main-nav::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .hero-grid,
+  .stages-stepper,
+  .arch-lanes,
+  .services-grid,
+  .roadmap-grid,
+  .asks-grid,
+  .gap-grid,
+  .stage-meta-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-header {
+    position: relative;
+  }
+
+  .container {
+    padding-inline: 16px;
+  }
+
+  .top-gov-bar {
+    font-size: 0.72rem;
+    padding: 5px 0;
+  }
+
+  .header-inner {
+    padding: 10px 0;
+    gap: 8px;
+  }
+
+  .brand-cluster {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .brand-logo-box {
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+
+  .logo-img {
+    height: 30px;
+  }
+
+  .logo-img.weqaa {
+    height: 32px;
+  }
+
+  .logo-img.naama {
+    height: 28px;
+  }
+
+  .logo-divider {
+    height: 22px;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .header-actions .btn {
+    padding: 7px 11px;
+    font-size: 0.78rem;
+  }
+
+  .slide-section {
+    padding: 36px 0;
+  }
+
+  .hero-section {
+    padding: 28px 0 36px;
+  }
+
+  .hero-title {
+    font-size: 1.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.94rem;
+  }
+
+  .section-header {
+    margin-bottom: 22px;
+  }
+
+  .section-title {
+    font-size: 1.32rem;
+  }
+
+  .kpi-grid {
+    gap: 10px;
+  }
+
+  .kpi-card {
+    padding: 14px;
+  }
+
+  .kpi-value {
+    font-size: 1.45rem;
+  }
+
+  .kpi-label {
+    font-size: 0.86rem;
+  }
+
+  .stage-detail-panel {
+    padding: 18px 14px;
+  }
+
+  .stage-flow-chain {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .flow-node {
+    font-size: 0.8rem;
+    padding: 8px 10px;
+  }
+
+  .architecture-board {
+    padding: 16px;
+  }
+
+  .services-group-block {
+    padding: 14px;
+  }
+
+  .services-group-logo {
+    height: 24px;
+  }
+
+  .exec-table {
+    min-width: 640px;
+  }
+
+  .exec-table th,
+  .exec-table td {
+    padding: 10px 12px;
+    font-size: 0.82rem;
+  }
+
+  .footer-logo-pill {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 8px 12px;
+  }
+
+  .footer-logo-weqaa {
+    height: 26px;
+  }
+
+  .presentation-controls {
+    width: calc(100% - 20px);
+    bottom: 10px;
+    padding: 8px 10px;
+    gap: 6px;
+    justify-content: space-between;
+    border-radius: 14px;
+  }
+
+  .pres-btn {
+    padding: 6px 10px;
+    font-size: 0.75rem;
+  }
+
+  .pres-counter {
+    min-width: auto;
+    font-size: 0.75rem;
+  }
+
+  body.presentation-mode .slide-section {
+    padding-top: 24px;
+    padding-bottom: 96px;
+  }
+
+  .modal-dialog {
+    padding: 20px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .kpi-grid,
+  .modal-meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-cta-row .btn {
+    width: 100%;
+  }
+}
+
+@media print {
+  .site-header,
+  .top-gov-bar,
+  .header-actions,
+  .filter-bar,
+  .presentation-controls,
+  .naama-card-btn {
+    display: none !important;
+  }
+
+  body.presentation-mode .slide-section {
+    display: block !important;
+    min-height: auto;
+    padding: 24px 0;
+  }
+
+  .slide-section {
+    page-break-inside: avoid;
+  }
+}
