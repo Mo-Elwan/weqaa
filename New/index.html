@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>العرض التنفيذي | منظومة حوكمة وتداول المبيدات الزراعية — مركز وقاء</title>
+
+  <!-- خط IBM Plex Sans Arabic من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+          },
+          colors: {
+            weqaa: {
+              dark: '#09472C',
+              primary: '#0F6B43',
+              light: '#E6F2EC',
+              gold: '#C59B27',
+              goldLight: '#F9F3E1',
+              bg: '#F4F7F5',
+              border: '#D6E3DC',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --weqaa-dark: #09472C;
+      --weqaa-primary: #0F6B43;
+      --weqaa-gold: #C59B27;
+      --weqaa-bg: #F4F7F5;
+      --weqaa-border: #D6E3DC;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+    }
+
+    body {
+      background-color: var(--weqaa-bg);
+      color: #1A2B23;
+      overflow-x: hidden;
+    }
+
+    /* حاوية الشعارات الرسمية المطلوبة بدقة */
+    .brand-logo-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #ffffff;
+      padding: 6px 14px;
+      border-radius: 12px;
+      border: 1px solid #d6e3dc;
+      box-shadow: 0 2px 6px rgba(9, 71, 44, 0.05);
+      flex-shrink: 0;
+    }
+
+    .official-logo {
+      display: block;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .mewa-logo {
+      height: 52px;
+    }
+
+    .weqaa-logo {
+      height: 44px;
+    }
+
+    .logo-divider {
+      width: 1px;
+      height: 36px;
+      background: #d6e3dc;
+      flex-shrink: 0;
+    }
+
+    /* بديل نصي أنيق يظهر فقط عند عدم توفر ملفات الصور محلياً */
+    .logo-fallback {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: #09472C;
+      font-size: 0.82rem;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .logo-fallback-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #E6F2EC;
+      color: #09472C;
+      border: 1px solid #C59B27;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 640px) {
+      .brand-logo-box {
+        gap: 10px;
+        padding: 5px 10px;
+      }
+      .mewa-logo {
+        height: 38px;
+      }
+      .weqaa-logo {
+        height: 32px;
+      }
+      .logo-divider {
+        height: 28px;
+      }
+    }
+
+    /* شريط التنقل الأفقي السلس بدون شريط تمرير مزعج */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* تنسيق الشرائح */
+    .slide-section {
+      scroll-margin-top: 148px;
+    }
+
+    /* وضع العرض التقديمي (Presentation Mode) */
+    body.presentation-mode {
+      overflow: hidden;
+      background-color: #09472C;
+    }
+
+    body.presentation-mode #main-header {
+      display: none;
+    }
+
+    body.presentation-mode main {
+      padding: 0 !important;
+      max-width: 100% !important;
+    }
+
+    body.presentation-mode .slide-section {
+      display: none;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 2rem 1.5rem 6rem 1.5rem;
+      background-color: var(--weqaa-bg);
+      margin: 0 !important;
+      border-radius: 0 !important;
+      animation: fadeSlideIn 0.35s ease;
+    }
+
+    body.presentation-mode .slide-section.active-slide {
+      display: block;
+    }
+
+    #presentation-controls {
+      display: none;
+    }
+
+    body.presentation-mode #presentation-controls {
+      display: flex;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* تنسيق الطباعة PDF */
+    @media print {
+      #main-header,
+      #presentation-controls,
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        overflow: visible !important;
+      }
+      .slide-section {
+        display: block !important;
+        page-break-after: always;
+        break-after: page;
+        box-shadow: none !important;
+        border: 1px solid #d6e3dc !important;
+        margin: 0 0 20px 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-weqaa-primary selection:text-white">
+
+  <!-- ==================== الترويسة المزدوجة الثابتة ==================== -->
+  <header id="main-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-weqaa-border shadow-sm">
+    <!-- الصف الأول: الشعارات الرسمية + أزرار التحكم -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- حاوية الشعارين الرسميين -->
+      <a href="#slide-1" class="brand-logo-box" aria-label="العودة إلى الغلاف">
+        <div class="flex items-center">
+          <img
+            src="./mewa-logo.png"
+            alt="شعار وزارة البيئة والمياه والزراعة"
+            class="official-logo mewa-logo"
+            onerror="handleLogoError(this)"
+          />
+          <div class="logo-fallback">
+            <span class="logo-fallback-badge">MEWA</span>
+            <span>وزارة البيئة والمياه والزراعة</span>
+          </div>
+        </div>
+
+        <span class="logo-divider" aria-hidden="true"></span>
+
+        <div class="flex items-center">
+          <img
+            src="./weqaa-logo.png"
+            alt="شعار مركز وقاء"
+            class="official-logo weqaa-logo"
+            onerror="handleLogoError(this)"
+          />
+          <div class="logo-fallback">
+            <span class="logo-fallback-badge">وقاء</span>
+            <span>مركز وقاء</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- أزرار التحكم -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button
+          onclick="togglePresentationMode(true)"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-weqaa-dark hover:bg-weqaa-primary text-white text-sm font-medium transition shadow-sm"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z" />
+          </svg>
+          <span>وضع العرض التقديمي</span>
+        </button>
+
+        <button
+          onclick="openSummaryModal()"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-weqaa-goldLight hover:bg-amber-100 text-weqaa-dark border border-weqaa-gold/40 text-sm font-medium transition"
+        >
+          <svg class="w-4 h-4 text-weqaa-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>الملخص التنفيذي</span>
+        </button>
+
+        <button
+          onclick="window.print()"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-weqaa-bg text-weqaa-dark border border-weqaa-border text-sm font-medium transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span class="hidden sm:inline">طباعة PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- الصف الثاني: شريط التنقل الأفقي السلس للشرائح السبع -->
+    <nav class="border-t border-weqaa-border/70 bg-weqaa-bg/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="slide-nav-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2">
+          <a href="#slide-1" data-slide="0" class="nav-pill shrink-0 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-weqaa-dark text-white transition">1. الغلاف والهوية</a>
+          <a href="#slide-2" data-slide="1" class="nav-pill shrink-0 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-700 hover:bg-weqaa-light hover:text-weqaa-dark transition">2. التحديات والأهداف</a>
+          <a href="#slide-3" data-slide="2" class="nav-pill shrink-0 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-700 hover:bg-weqaa-light hover:text-weqaa-dark transition">3. رحلة تداول المبيد</a>
+          <a href="#slide-4" data-slide="3" class="nav-pill shrink-0 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-700 hover:bg-weqaa-light hover:text-weqaa-dark transition">4. مصفوفة الخدمات (12)</a>
+          <a href="#slide-5" data-slide="4" class="nav-pill shrink-0 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-700 hover:bg-weqaa-light hover:text-weqaa-dark transition">5. التكامل المؤسسي</a>
+          <a href="#slide-6" data-slide="5" class="nav-pill shrink-0 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-700 hover:bg-weqaa-light hover:text-weqaa-dark transition">6. مؤشرات الأداء والأثر</a>
+          <a href="#slide-7" data-slide="6" class="nav-pill shrink-0 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-700 hover:bg-weqaa-light hover:text-weqaa-dark transition">7. خارطة الطريق</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== المحتوى الرئيسي (7 شرائح) ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+    <!-- ==================== الشريحة 1: الغلاف والهوية ==================== -->
+    <section id="slide-1" class="slide-section active-slide rounded-3xl overflow-hidden shadow-lg border border-weqaa-border bg-gradient-to-bl from-[#09472C] via-[#0C5A38] to-[#0F6B43] text-white relative">
+      <!-- زخرفة هندسية خفيفة -->
+      <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#C59B27 1.2px, transparent 1.2px); background-size: 28px 28px;"></div>
+
+      <div class="relative z-10 p-6 sm:p-10 lg:p-14">
+        <!-- ترويسة الغلاف بالشعارين -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
+          <div class="brand-logo-box">
+            <div class="flex items-center">
+              <img src="./mewa-logo.png" alt="شعار وزارة البيئة والمياه والزراعة" class="official-logo mewa-logo" onerror="handleLogoError(this)" />
+              <div class="logo-fallback">
+                <span class="logo-fallback-badge">MEWA</span>
+                <span>وزارة البيئة والمياه والزراعة</span>
+              </div>
+            </div>
+            <span class="logo-divider" aria-hidden="true"></span>
+            <div class="flex items-center">
+              <img src="./weqaa-logo.png" alt="شعار مركز وقاء" class="official-logo weqaa-logo" onerror="handleLogoError(this)" />
+              <div class="logo-fallback">
+                <span class="logo-fallback-badge">وقاء</span>
+                <span>مركز وقاء</span>
+              </div>
+            </div>
+          </div>
+
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-weqaa-gold/50 text-weqaa-goldLight text-xs sm:text-sm font-semibold">
+            <span class="w-2 h-2 rounded-full bg-weqaa-gold"></span>
+            عرض تنفيذي استراتيجي | التحول الرقمي والأمن الحيوي
+          </span>
+        </div>
+
+        <!-- العنوان الرئيسي -->
+        <div class="max-w-4xl space-y-5">
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight">
+            منظومة حوكمة وتداول <span class="text-[#E8C55B]">المبيدات الزراعية</span>
+          </h1>
+          <p class="text-base sm:text-lg text-emerald-50/90 leading-relaxed max-w-3xl">
+            منصة رقمية موحدة للتتبع والحوكمة الشاملة لدورة حياة المبيد الزراعي في المملكة العربية السعودية؛ بدءاً من التسجيل والتقييم العلمي، مروراً بالاستيراد والتصنيع والتوزيع، وحتى الاستخدام الآمن والتخلص البيئي السليم، بإشراف المركز الوطني للوقاية من الآفات النباتية والأمراض الحيوانية ومكافحتها (وقاء) ووزارة البيئة والمياه والزراعة.
+          </p>
+        </div>
+
+        <!-- مؤشرات رئيسية على الغلاف -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+          <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-4 sm:p-5">
+            <p class="text-xs text-emerald-100/80 mb-1">نطاق التتبع الرقمي</p>
+            <p class="text-2xl sm:text-3xl font-bold text-[#E8C55B]">100%</p>
+            <p class="text-xs text-emerald-50 mt-1">تغطية شاملة لـ 6 مراحل تداول</p>
+          </div>
+          <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-4 sm:p-5">
+            <p class="text-xs text-emerald-100/80 mb-1">الخدمات الإلكترونية</p>
+            <p class="text-2xl sm:text-3xl font-bold text-white">12 خدمة</p>
+            <p class="text-xs text-emerald-50 mt-1">مؤتمتة بالكامل لـ 4 فئات مستفيدة</p>
+          </div>
+          <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-4 sm:p-5">
+            <p class="text-xs text-emerald-100/80 mb-1">الربط والتكامل</p>
+            <p class="text-2xl sm:text-3xl font-bold text-white">6 جهات</p>
+            <p class="text-xs text-emerald-50 mt-1">تكامل لحظي مع الجمارك والمنصات الوطنية</p>
+          </div>
+          <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-4 sm:p-5">
+            <p class="text-xs text-emerald-100/80 mb-1">الامتثال وسلامة الغذاء</p>
+            <p class="text-2xl sm:text-3xl font-bold text-[#E8C55B]">QR Code</p>
+            <p class="text-xs text-emerald-50 mt-1">هوية رقمية وتسلسل تتبع لكل عبوة</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== الشريحة 2: التحديات والأهداف ==================== -->
+    <section id="slide-2" class="slide-section bg-white rounded-3xl shadow-sm border border-weqaa-border p-6 sm:p-10">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-weqaa-gold">الشريحة 02 — التشخيص الاستراتيجي</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-weqaa-dark mt-1">التحديات الراهنة وأهداف المنظومة الرقمية</h2>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-weqaa-light text-weqaa-dark text-xs font-semibold">مقارنة قبل وبعد التحول الرقمي</span>
+      </div>
+
+      <!-- مقارنة قبل وبعد -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- الوضع الراهن (التحديات) -->
+        <div class="rounded-2xl border border-rose-200 bg-rose-50/40 p-6">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold">!</span>
+            <div>
+              <h3 class="text-lg font-bold text-rose-900">التحديات الراهنة (قبل التحول)</h3>
+              <p class="text-xs text-rose-700">فجوات تشغيلية ورقابية تستدعي الأتمتة</p>
+            </div>
+          </div>
+          <ul class="space-y-3.5 text-sm text-slate-700">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>
+              <span><strong>ضعف التتبع بعد الفسح الجمركي:</strong> صعوبة رصد مسار الشحنة من المستورد إلى محلات التجزئة والمزارع بشكل لحظي.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>
+              <span><strong>مخاطر المبيدات المغشوشة والمقيدة:</strong> احتمالية تسرب منتجات غير مسجلة أو منتهية الصلاحية أو صرفها لغير المؤهلين.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>
+              <span><strong>تشتت الإجراءات والبيانات:</strong> الاعتماد على معاملات ورقية أو أنظمة غير مترابطة تطيل زمن التسجيل وإصدار التراخيص.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>
+              <span><strong>فجوة الإرشاد وفترة التحريم (PHI):</strong> غياب آلية رقمية تربط صرف المبيد بالتوصية الزراعية وفترة الأمان قبل الحصاد.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- الوضع المستهدف (المنظومة الرقمية) -->
+        <div class="rounded-2xl border border-weqaa-border bg-weqaa-light/40 p-6">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="w-10 h-10 rounded-xl bg-weqaa-dark text-white flex items-center justify-center font-bold">✓</span>
+            <div>
+              <h3 class="text-lg font-bold text-weqaa-dark">الأهداف والمستهدفات (بعد التحول الرقمي)</h3>
+              <p class="text-xs text-weqaa-primary">حوكمة استباقية وتجربة مستفيد سلسة</p>
+            </div>
+          </div>
+          <ul class="space-y-3.5 text-sm text-slate-700">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 w-2 h-2 rounded-full bg-weqaa-primary shrink-0"></span>
+              <span><strong>تتبع لحظي من المنشأ للمزرعة:</strong> ترميز رقمي موحد (QR/Serialization) يربط كل دفعة وعبوة بسجلها الكامل.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 w-2 h-2 rounded-full bg-weqaa-primary shrink-0"></span>
+              <span><strong>إيقاف التداول غير النظامي:</strong> التحقق الفوري للمفتش والمزارع من أصالة المبيد وصلاحيته وحالة تسجيله بمسحة واحدة.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 w-2 h-2 rounded-full bg-weqaa-primary shrink-0"></span>
+              <span><strong>أتمتة شاملة وتقليص زمن الخدمة:</strong> خفض مدة إصدار أذونات الاستيراد والتراخيص بنسبة تتجاوز 70% عبر الربط المؤسسي.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 w-2 h-2 rounded-full bg-weqaa-primary shrink-0"></span>
+              <span><strong>حماية الصحة العامة والبيئة:</strong> خفض متبقيات المبيدات في المحاصيل عبر الوصفة الزراعية الرقمية والتخلص الآمن من العبوات.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== الشريحة 3: رحلة تداول المبيد التفاعلية ==================== -->
+    <section id="slide-3" class="slide-section bg-white rounded-3xl shadow-sm border border-weqaa-border p-6 sm:p-10">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-weqaa-gold">الشريحة 03 — دورة الحياة التفاعلية</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-weqaa-dark mt-1">رحلة تداول المبيد الزراعي (6 مراحل)</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500">انقر على أي مرحلة لاستعراض سير العمل والضوابط والمخرجات</p>
+      </div>
+
+      <!-- أزرار المراحل الست -->
+      <div id="journey-tabs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-6">
+        <!-- يتم توليدها برمجياً -->
+      </div>
+
+      <!-- لوحة تفاصيل المرحلة المختارة -->
+      <div id="journey-detail-panel" class="rounded-2xl border border-weqaa-border bg-weqaa-bg/70 p-6 transition-all">
+        <!-- يتم تحديثها برمجياً -->
+      </div>
+    </section>
+
+    <!-- ==================== الشريحة 4: مصفوفة الخدمات الإلكترونية (12 خدمة) ==================== -->
+    <section id="slide-4" class="slide-section bg-white rounded-3xl shadow-sm border border-weqaa-border p-6 sm:p-10">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-weqaa-gold">الشريحة 04 — بوابة الخدمات الرقمية</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-weqaa-dark mt-1">مصفوفة الخدمات الإلكترونية والمستفيدين</h2>
+        </div>
+        <span id="services-count-badge" class="px-3.5 py-1.5 rounded-full bg-weqaa-light text-weqaa-dark text-xs font-bold">12 خدمة رقمية</span>
+      </div>
+
+      <!-- أزرار التصفية حسب فئة المستفيد -->
+      <div id="service-filters" class="flex flex-wrap gap-2 mb-6">
+        <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-weqaa-dark text-white transition">الكل (12)</button>
+        <button data-filter="importers" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-weqaa-bg text-slate-700 hover:bg-weqaa-light transition">المستوردون والمصنعون</button>
+        <button data-filter="retailers" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-weqaa-bg text-slate-700 hover:bg-weqaa-light transition">محلات التجزئة والموزعون</button>
+        <button data-filter="farmers" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-weqaa-bg text-slate-700 hover:bg-weqaa-light transition">المزارعون والأفراد</button>
+        <button data-filter="inspectors" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-weqaa-bg text-slate-700 hover:bg-weqaa-light transition">المراقبون والمفتشون</button>
+      </div>
+
+      <!-- شبكة البطاقات -->
+      <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- يتم توليدها برمجياً -->
+      </div>
+    </section>
+
+    <!-- ==================== الشريحة 5: التكامل المؤسسي والربط الرقمي ==================== -->
+    <section id="slide-5" class="slide-section bg-white rounded-3xl shadow-sm border border-weqaa-border p-6 sm:p-10">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-weqaa-gold">الشريحة 05 — البنية التحتية والتكامل</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-weqaa-dark mt-1">التكامل المؤسسي والربط الرقمي الوطني</h2>
+        <p class="text-sm text-slate-600 mt-2">ربط لحظي عبر واجهات برمجة التطبيقات (APIs) مع المنصات الحكومية لضمان موثوقية البيانات ومنع الازدواجية.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="rounded-2xl border border-weqaa-border p-5 hover:border-weqaa-primary transition bg-weqaa-bg/40">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-1 rounded-lg bg-weqaa-dark text-white text-xs font-bold">فسح — الجمارك</span>
+            <span class="text-xs font-semibold text-weqaa-primary">ربط لحظي API</span>
+          </div>
+          <h3 class="font-bold text-weqaa-dark mb-1.5">هيئة الزكاة والضريبة والجمارك</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">التحقق التلقائي من أذونات الاستيراد وتسجيل المبيد قبل الفسح الجمركي ومطابقة الكميات والبنود الجمركية في المنافذ.</p>
+        </div>
+
+        <div class="rounded-2xl border border-weqaa-border p-5 hover:border-weqaa-primary transition bg-weqaa-bg/40">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-1 rounded-lg bg-weqaa-dark text-white text-xs font-bold">الهيئة العامة للغذاء والدواء</span>
+            <span class="text-xs font-semibold text-weqaa-primary">تبادل بيانات</span>
+          </div>
+          <h3 class="font-bold text-weqaa-dark mb-1.5">رصد متبقيات المبيدات</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">مشاركة نتائج تحاليل متبقيات المبيدات في الأسواق المركزية وربطها بمصدر المحصول والمبيدات المصروفة للمزرعة.</p>
+        </div>
+
+        <div class="rounded-2xl border border-weqaa-border p-5 hover:border-weqaa-primary transition bg-weqaa-bg/40">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-1 rounded-lg bg-weqaa-dark text-white text-xs font-bold">نفاذ — السجل التجاري</span>
+            <span class="text-xs font-semibold text-weqaa-primary">توثيق الهوية</span>
+          </div>
+          <h3 class="font-bold text-weqaa-dark mb-1.5">النفاذ الوطني ووزارة التجارة</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">تسجيل دخول موحد وآمن والتحقق الفوري من سريان السجلات التجارية والأنشطة المرخصة للمنشآت الزراعية والمستوردين.</p>
+        </div>
+
+        <div class="rounded-2xl border border-weqaa-border p-5 hover:border-weqaa-primary transition bg-weqaa-bg/40">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-1 rounded-lg bg-weqaa-dark text-white text-xs font-bold">سجل زراعي</span>
+            <span class="text-xs font-semibold text-weqaa-primary">منظومة الوزارة</span>
+          </div>
+          <h3 class="font-bold text-weqaa-dark mb-1.5">السجل الزراعي والمرشد الزراعي</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">ربط صرف المبيدات المقيدة بحيازة المزرعة ونوع المحصول وتوجيه التوصيات الإرشادية والوصفة الزراعية الرقمية.</p>
+        </div>
+
+        <div class="rounded-2xl border border-weqaa-border p-5 hover:border-weqaa-primary transition bg-weqaa-bg/40">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-1 rounded-lg bg-weqaa-dark text-white text-xs font-bold">موان — البيئة</span>
+            <span class="text-xs font-semibold text-weqaa-primary">إدارة النفايات</span>
+          </div>
+          <h3 class="font-bold text-weqaa-dark mb-1.5">المركز الوطني لإدارة النفايات</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">توثيق عمليات جمع ونقل وإتلاف العبوات الفارغة والمبيدات التالفة أو منتهية الصلاحية عبر ناقلين مرخصين.</p>
+        </div>
+
+        <div class="rounded-2xl border border-weqaa-border p-5 hover:border-weqaa-primary transition bg-weqaa-bg/40">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-1 rounded-lg bg-weqaa-dark text-white text-xs font-bold">إيفاء — سداد</span>
+            <span class="text-xs font-semibold text-weqaa-primary">مالي ورقابي</span>
+          </div>
+          <h3 class="font-bold text-weqaa-dark mb-1.5">منصة إيفاء ونظام المدفوعات</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">أتمتة سداد رسوم التسجيل والتراخيص وإصدار المخالفات الميدانية وربطها إلكترونياً بالمنصة الوطنية للمخالفات.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== الشريحة 6: لوحة مؤشرات الأداء والأثر الاستراتيجي ==================== -->
+    <section id="slide-6" class="slide-section bg-white rounded-3xl shadow-sm border border-weqaa-border p-6 sm:p-10">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-weqaa-gold">الشريحة 06 — القياس والأثر</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-weqaa-dark mt-1">لوحة مؤشرات الأداء والأثر الاستراتيجي (KPIs)</h2>
+        </div>
+
+        <!-- محدد السيناريو التفاعلي -->
+        <div class="inline-flex rounded-xl bg-weqaa-bg p-1 border border-weqaa-border">
+          <button onclick="setKpiView('year1', this)" class="kpi-toggle px-3.5 py-1.5 rounded-lg text-xs font-bold bg-weqaa-dark text-white transition">السنة الأولى</button>
+          <button onclick="setKpiView('year3', this)" class="kpi-toggle px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-weqaa-dark transition">مستهدف السنة الثالثة</button>
+        </div>
+      </div>
+
+      <!-- بطاقات المؤشرات التفاعلية -->
+      <div id="kpi-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+        <!-- يتم تحديثها برمجياً -->
+      </div>
+
+      <!-- أشرطة التقدم الاستراتيجية -->
+      <div class="rounded-2xl bg-weqaa-bg/70 border border-weqaa-border p-6 space-y-5">
+        <h3 class="font-bold text-weqaa-dark text-base">محاور الأثر الوطني المستدام</h3>
+        <div id="kpi-bars-container" class="space-y-4">
+          <!-- يتم تحديثها برمجياً -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== الشريحة 7: خارطة الطريق والتنفيذ + التذييل ==================== -->
+    <section id="slide-7" class="slide-section bg-white rounded-3xl shadow-sm border border-weqaa-border overflow-hidden">
+      <div class="p-6 sm:p-10">
+        <div class="mb-8">
+          <span class="text-xs font-bold uppercase tracking-wider text-weqaa-gold">الشريحة 07 — خطة التنفيذ</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-weqaa-dark mt-1">خارطة الطريق والتنفيذ المرحلي</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="rounded-2xl border-t-4 border-t-weqaa-dark border border-weqaa-border p-5 bg-weqaa-bg/40">
+            <span class="inline-block px-2.5 py-1 rounded-md bg-weqaa-dark text-white text-xs font-bold mb-3">المرحلة 1 (الربع 1 - 2)</span>
+            <h3 class="font-bold text-weqaa-dark mb-2">التأسيس والحوكمة</h3>
+            <ul class="text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+              <li>توحيد اللوائح والضوابط الرقمية</li>
+              <li>بناء قاعدة بيانات المبيدات المسجلة</li>
+              <li>إطلاق خدمات التسجيل والاستيراد</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border-t-4 border-t-weqaa-primary border border-weqaa-border p-5 bg-weqaa-bg/40">
+            <span class="inline-block px-2.5 py-1 rounded-md bg-weqaa-primary text-white text-xs font-bold mb-3">المرحلة 2 (الربع 3 - 4)</span>
+            <h3 class="font-bold text-weqaa-dark mb-2">التتبع والربط المؤسسي</h3>
+            <ul class="text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+              <li>تفعيل الترميز الرقمي (QR) للعبوات</li>
+              <li>التكامل اللحظي مع فسح والجمارك</li>
+              <li>إطلاق بوابة الموزعين والتجزئة</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border-t-4 border-t-weqaa-gold border border-weqaa-border p-5 bg-weqaa-bg/40">
+            <span class="inline-block px-2.5 py-1 rounded-md bg-weqaa-gold text-white text-xs font-bold mb-3">المرحلة 3 (الربع 5 - 6)</span>
+            <h3 class="font-bold text-weqaa-dark mb-2">الاستخدام الموجه والرقابة</h3>
+            <ul class="text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+              <li>تفعيل الوصفة الزراعية الرقمية</li>
+              <li>تطبيق التفتيش الميداني الذكي</li>
+              <li>الربط مع الغذاء والدواء وموان</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border-t-4 border-t-emerald-600 border border-weqaa-border p-5 bg-weqaa-bg/40">
+            <span class="inline-block px-2.5 py-1 rounded-md bg-emerald-600 text-white text-xs font-bold mb-3">المرحلة 4 (مستمر)</span>
+            <h3 class="font-bold text-weqaa-dark mb-2">الذكاء والتحسين المستمر</h3>
+            <ul class="text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+              <li>تحليلات التنبؤ بالمخاطر والآفات</li>
+              <li>لوحات قياس الأثر للقيادات العليا</li>
+              <li>التوسع في التكامل الخليجي والدولي</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- التذييل الختامي بالشعارين الرسميين -->
+      <footer class="bg-weqaa-dark text-white px-6 sm:px-10 py-6 border-t border-weqaa-gold/30">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="brand-logo-box">
+            <div class="flex items-center">
+              <img src="./mewa-logo.png" alt="شعار وزارة البيئة والمياه والزراعة" class="official-logo mewa-logo" onerror="handleLogoError(this)" />
+              <div class="logo-fallback">
+                <span class="logo-fallback-badge">MEWA</span>
+                <span>وزارة البيئة والمياه والزراعة</span>
+              </div>
+            </div>
+            <span class="logo-divider" aria-hidden="true"></span>
+            <div class="flex items-center">
+              <img src="./weqaa-logo.png" alt="شعار مركز وقاء" class="official-logo weqaa-logo" onerror="handleLogoError(this)" />
+              <div class="logo-fallback">
+                <span class="logo-fallback-badge">وقاء</span>
+                <span>مركز وقاء</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-right sm:text-left">
+            <p class="text-sm font-semibold text-[#E8C55B]">منظومة حوكمة وتداول المبيدات الزراعية</p>
+            <p class="text-xs text-emerald-100/80 mt-0.5">المركز الوطني للوقاية من الآفات النباتية والأمراض الحيوانية ومكافحتها (وقاء) — المملكة العربية السعودية</p>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- ==================== شريط التحكم السفلي لوضع العرض التقديمي ==================== -->
+  <div id="presentation-controls" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-weqaa-dark/95 backdrop-blur-md text-white px-4 py-2.5 rounded-2xl shadow-2xl border border-weqaa-gold/40 items-center gap-3">
+    <button onclick="prevSlide()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-semibold transition">السابق</button>
+    <span id="slide-counter" class="text-xs sm:text-sm font-bold text-[#E8C55B] min-w-[70px] text-center">1 / 7</span>
+    <button onclick="nextSlide()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-semibold transition">التالي</button>
+    <span class="w-px h-5 bg-white/20"></span>
+    <button onclick="togglePresentationMode(false)" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs sm:text-sm font-semibold transition">إنهاء العرض</button>
+  </div>
+
+  <!-- ==================== نافذة تفاصيل الخدمة (Service Modal) ==================== -->
+  <div id="service-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4" onclick="if(event.target===this) closeServiceModal()">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-weqaa-border overflow-hidden">
+      <div class="bg-weqaa-dark text-white px-6 py-4 flex items-center justify-between">
+        <h3 id="modal-service-title" class="text-lg font-bold">تفاصيل الخدمة</h3>
+        <button onclick="closeServiceModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div id="modal-service-body" class="p-6 space-y-4 text-sm text-slate-700">
+        <!-- محتوى ديناميكي -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة الملخص التنفيذي (Executive Summary Modal) ==================== -->
+  <div id="summary-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4" onclick="if(event.target===this) closeSummaryModal()">
+    <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-weqaa-border overflow-hidden">
+      <div class="bg-weqaa-dark text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-bold">الملخص التنفيذي للمنظومة</h3>
+          <p class="text-xs text-emerald-100">منظومة حوكمة وتداول المبيدات الزراعية — مركز وقاء</p>
+        </div>
+        <button onclick="closeSummaryModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div class="p-6 space-y-4 text-sm text-slate-700 max-h-[75vh] overflow-y-auto leading-relaxed">
+        <p><strong>الرؤية:</strong> بناء منظومة رقمية وطنية متكاملة لحوكمة وتتبع تداول المبيدات الزراعية في المملكة، ترفع كفاءة الرقابة، وتُيسّر رحلة المستفيدين، وتحمي الصحة العامة والبيئة الزراعية.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-weqaa-bg border border-weqaa-border">
+            <p class="font-bold text-weqaa-dark mb-1">النطاق التشغيلي</p>
+            <p class="text-xs text-slate-600">تغطية 6 مراحل تداول و12 خدمة إلكترونية مؤتمتة لـ 4 فئات رئيسية من المستفيدين.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-weqaa-bg border border-weqaa-border">
+            <p class="font-bold text-weqaa-dark mb-1">الأثر المتوقع</p>
+            <p class="text-xs text-slate-600">تتبع 100% للعبوات، تقليص زمن الإجراءات بأكثر من 70%، وخفض متبقيات المبيدات.</p>
+          </div>
+        </div>
+        <p><strong>عوامل النجاح الحرجة:</strong> الربط اللحظي مع الجمارك (فسح) والهيئة العامة للغذاء والدواء والسجل الزراعي، وتطبيق الترميز التسلسلي (QR) كشرط إلزامي للتداول.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== السكربت التفاعلي ==================== -->
+  <script>
+    // معالجة عدم توفر الشعار محلياً وإظهار البديل النصي النظيف
+    function handleLogoError(img) {
+      img.style.display = 'none';
+      const fallback = img.nextElementSibling;
+      if (fallback && fallback.classList.contains('logo-fallback')) {
+        fallback.style.display = 'flex';
+      }
+    }
+
+    // ==================== بيانات الشريحة 3: رحلة تداول المبيد ====================
+    const journeyStages = [
+      {
+        num: '01',
+        title: 'التسجيل والتقييم',
+        owner: 'مركز وقاء — إدارة التسجيل والتقييم العلمي',
+        workflow: 'تقديم ملف المبيد إلكترونياً، مراجعة الدراسات السمية والبيئية، اختبار الفعالية الحقلية، ثم إصدار شهادة التسجيل المعتمدة.',
+        controls: ['مطابقة المواد الفعالة للمعايير الدولية واللوائح الوطنية', 'منع تسجيل المواد المحظورة أو عالية الخطورة', 'تحديد فترة التحريم (PHI) والمحاصيل المستهدفة بدقة'],
+        outputs: 'شهادة تسجيل رقمية + بطاقة بيانات أمان (MSDS) + رقم تسجيل وطني موحد'
+      },
+      {
+        num: '02',
+        title: 'الاستيراد والفسح',
+        owner: 'مركز وقاء + هيئة الزكاة والضريبة والجمارك (فسح)',
+        workflow: 'تقديم طلب إذن استيراد للشحنة، التحقق الآلي من صلاحية التسجيل وحصة المستورد، الربط اللحظي مع الجمارك، والفحص الظاهري والمخبري في المنفذ.',
+        controls: ['مطابقة شهادة التحليل والمنشأ مع بيانات التسجيل', 'عدم السماح بالفسح دون إذن رقمي ساري المفعول', 'سحب عينات عشوائية أو مستهدفة للتحقق من التركيز'],
+        outputs: 'إذن استيراد إلكتروني + إشعار فسح جمركي + توليد أرقام تتبع للدفعة'
+      },
+      {
+        num: '03',
+        title: 'التصنيع والتعبئة',
+        owner: 'مركز وقاء + وزارة الصناعة والثروة المعدنية',
+        workflow: 'ترخيص مصانع ومعامل إعادة التعبئة، تسجيل خطوط الإنتاج والمواد الخام، وطباعة رمز التتبع الرقمي (QR) على كل عبوة قبل الخروج للمستودعات.',
+        controls: ['الالتزام باشتراطات السلامة الصناعية والبيئية', 'توثيق كميات الإنتاج ومطابقتها مع المواد الخام', 'إلزامية الملصق المعتمد باللغتين العربية والإنجليزية'],
+        outputs: 'شهادة مطابقة دفعة إنتاج + عبوات مرمزة برمز تتبع رقمي (QR)'
+      },
+      {
+        num: '04',
+        title: 'التوزيع والبيع',
+        owner: 'مركز وقاء + المستودعات ومحلات التجزئة المرخصة',
+        workflow: 'نقل الشحنات من المستودعات المركزية إلى الموزعين ومحلات التجزئة مع توثيق كل حركة نقل وبيع عبر مسح رمز التتبع إلكترونياً.',
+        controls: ['قصر البيع على المنشآت المرخصة وبوجود مهندس زراعي', 'اشتراط الوصفة الزراعية لصرف المبيدات المقيدة', 'مراقبة شروط التخزين وتواريخ الصلاحية آلياً'],
+        outputs: 'سجل تداول لحظي + فواتير بيع مرتبطة برمز العبوة والمستفيد'
+      },
+      {
+        num: '05',
+        title: 'الاستخدام الزراعي الموجه',
+        owner: 'المزارعون + الإرشاد الزراعي + شركات المكافحة',
+        workflow: 'التحقق من أصالة المبيد بمسح رمز (QR)، تطبيق الجرعة الموصى بها وفق الوصفة الزراعية، والالتزام بفترة التحريم قبل حصاد وتسويق المحصول.',
+        controls: ['منع استخدام المبيد على محاصيل غير مصرح بها', 'تنبيهات آلية للمزارع بانتهاء فترة التحريم (PHI)', 'توثيق عمليات الرش في سجل المزرعة الرقمي'],
+        outputs: 'محاصيل زراعية آمنة ومطابقة لحدود متبقيات المبيدات (MRLs)'
+      },
+      {
+        num: '06',
+        title: 'التتبع والرقابة والتخلص الآمن',
+        owner: 'مفتشو وقاء + المركز الوطني لإدارة النفايات (موان)',
+        workflow: 'جولات تفتيشية ذكية بالمسح الفوري للعبوات، سحب عينات للفحص المخبري، وإدارة استرجاع وإتلاف العبوات الفارغة والمنتهية الصلاحية عبر جهات مرخصة.',
+        controls: ['إيقاف وسحب أي دفعة غير مطابقة فورياً على مستوى المملكة', 'توثيق تسليم النفايات الخطرة والعبوات الفارغة لشركات التدوير والإتلاف', 'إصدار المخالفات آلياً وربطها بمنصة إيفاء'],
+        outputs: 'تقارير امتثال وطنية + شهادة تخلص بيئي آمن + لوحة إنذار مبكر'
+      }
+    ];
+
+    function renderJourney(activeIndex = 0) {
+      const tabsEl = document.getElementById('journey-tabs');
+      const panelEl = document.getElementById('journey-detail-panel');
+
+      tabsEl.innerHTML = journeyStages.map((stage, idx) => {
+        const isActive = idx === activeIndex;
+        return `
+          <button
+            onclick="renderJourney(${idx})"
+            class="text-right p-3 rounded-xl border transition ${
+              isActive
+                ? 'bg-weqaa-dark text-white border-weqaa-dark shadow-md'
+                : 'bg-white text-slate-700 border-weqaa-border hover:border-weqaa-primary hover:bg-weqaa-light/40'
+            }"
+          >
+            <span class="block text-xs font-bold ${isActive ? 'text-[#E8C55B]' : 'text-weqaa-gold'}">مرحلة ${stage.num}</span>
+            <span class="block text-xs sm:text-sm font-bold mt-0.5 leading-snug">${stage.title}</span>
+          </button>
+        `;
+      }).join('');
+
+      const s = journeyStages[activeIndex];
+      panelEl.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-weqaa-border">
+          <div>
+            <span class="text-xs font-bold text-weqaa-gold">المرحلة ${s.num} من 06</span>
+            <h3 class="text-xl font-bold text-weqaa-dark">${s.title}</h3>
+          </div>
+          <span class="px-3 py-1 rounded-lg bg-white border border-weqaa-border text-xs font-semibold text-weqaa-primary">${s.owner}</span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="bg-white rounded-xl p-4 border border-weqaa-border">
+            <h4 class="text-xs font-bold text-weqaa-dark mb-2">سير العمل الرقمي</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">${s.workflow}</p>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-weqaa-border">
+            <h4 class="text-xs font-bold text-weqaa-dark mb-2">الضوابط والحوكمة</h4>
+            <ul class="text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+              ${s.controls.map(c => `<li>${c}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="bg-weqaa-light/60 rounded-xl p-4 border border-weqaa-primary/20">
+            <h4 class="text-xs font-bold text-weqaa-dark mb-2">المخرجات الرقمية</h4>
+            <p class="text-sm font-medium text-weqaa-dark leading-relaxed">${s.outputs}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== بيانات الشريحة 4: 12 خدمة إلكترونية ====================
+    const servicesData = [
+      { id: 1, category: 'importers', catLabel: 'المستوردون والمصنعون', title: 'تسجيل مبيد زراعي جديد', sla: '15 يوم عمل', desc: 'تقديم طلب تسجيل وتقييم علمي لمبيد زراعي وإصدار شهادة التسجيل الرقمية.', req: 'ملف الدراسات السمية، شهادة التحليل، وبطاقة الأمان (MSDS).' },
+      { id: 2, category: 'importers', catLabel: 'المستوردون والمصنعون', title: 'إصدار إذن استيراد مبيدات', sla: 'فوري — 24 ساعة', desc: 'إصدار إذن استيراد مرتبط آلياً بمنصة فسح الجمركية للشحنات المسجلة.', req: 'شهادة تسجيل سارية، الفاتورة المبدئية، وبيانات المنفذ الجمركي.' },
+      { id: 3, category: 'importers', catLabel: 'المستوردون والمصنعون', title: 'ترخيص مصنع أو وحدة تعبئة', sla: '5 أيام عمل', desc: 'إصدار وتجديد تراخيص مصانع ومختبرات تعبئة وتجهيز المبيدات الزراعية.', req: 'سجل تجاري وصناعي ساري، وموافقة السلامة البيئية.' },
+      { id: 4, category: 'importers', catLabel: 'المستوردون والمصنعون', title: 'طلب رموز التتبع التسلسلي (QR)', sla: 'فوري', desc: 'توليد حزمة رموز تتبع رقمية فريدة لكل دفعة وعبوة قبل طرحها في السوق.', req: 'رقم إذن الاستيراد أو شهادة مطابقة دفعة الإنتاج.' },
+      { id: 5, category: 'retailers', catLabel: 'محلات التجزئة والموزعون', title: 'ترخيص محل بيع وتداول مبيدات', sla: '3 أيام عمل', desc: 'ترخيص محلات التجزئة والمستودعات الزراعية والتحقق من وجود المشرف الفني.', req: 'رخصة بلدية، عقد مهندس زراعي مرخص، واستيفاء شروط التخزين.' },
+      { id: 6, category: 'retailers', catLabel: 'محلات التجزئة والموزعون', title: 'توثيق حركات الاستلام والبيع', sla: 'فوري', desc: 'تسجيل استلام الشحنات وصرف العبوات للمزارعين عبر مسح رمز التتبع.', req: 'حساب منشأة مرخصة وربط نقطة البيع أو تطبيق المنظومة.' },
+      { id: 7, category: 'retailers', catLabel: 'محلات التجزئة والموزعون', title: 'طلب نقل وتخزين مبيدات مقيدة', sla: '24 ساعة', desc: 'تصريح نقل وتخزين للمبيدات عالية الخطورة والمقيدة وفق مسارات معتمدة.', req: 'بيانات الناقل المرخص وتحديد المستودع المستلم.' },
+      { id: 8, category: 'farmers', catLabel: 'المزارعون والأفراد', title: 'التحقق من أصالة المبيد (QR)', sla: 'فوري', desc: 'فحص العبوة عبر الجوال للتأكد من تسجيلها وصلاحيتها وعدم سحبها من السوق.', req: 'لا يتطلب تسجيل دخول — متاح للجميع عبر مسح الرمز.' },
+      { id: 9, category: 'farmers', catLabel: 'المزارعون والأفراد', title: 'إصدار وصفة زراعية رقمية', sla: 'فوري', desc: 'الحصول على توصية رقمية من مرشد زراعي معتمد لصرف المبيدات المقيدة بأمان.', req: 'رقم السجل الزراعي وتحديد نوع الآفة والمحصول.' },
+      { id: 10, category: 'farmers', catLabel: 'المزارعون والأفراد', title: 'طلب التخلص الآمن من العبوات', sla: '48 ساعة', desc: 'جدولة استلام العبوات الفارغة أو التالفة عبر شركات إدارة النفايات المرخصة.', req: 'تحديد الموقع والكمية التقريبية للعبوات.' },
+      { id: 11, category: 'inspectors', catLabel: 'المراقبون والمفتشون', title: 'التفتيش الميداني الذكي', sla: 'فوري', desc: 'تطبيق ميداني للمفتشين لمسح العبوات، التحقق من التراخيص، ورصد المخالفات.', req: 'صلاحية مفتش معتمد من مركز وقاء.' },
+      { id: 12, category: 'inspectors', catLabel: 'المراقبون والمفتشون', title: 'إدارة السحب والإنذار المبكر', sla: 'فوري', desc: 'تجميد تداول دفعة غير مطابقة وإرسال إشعارات سحب فورية لجميع نقاط البيع.', req: 'تقرير مخبري معتمد أو قرار رقابي من الإدارة المختصة.' }
+    ];
+
+    function renderServices(filter = 'all') {
+      const grid = document.getElementById('services-grid');
+      const badge = document.getElementById('services-count-badge');
+      const filtered = filter === 'all' ? servicesData : servicesData.filter(s => s.category === filter);
+
+      badge.textContent = `${filtered.length} خدمة رقمية`;
+
+      grid.innerHTML = filtered.map(s => `
+        <div
+          onclick="openServiceModal(${s.id})"
+          class="cursor-pointer group rounded-2xl border border-weqaa-border bg-weqaa-bg/40 hover:bg-white hover:border-weqaa-primary hover:shadow-md p-5 transition flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-weqaa-light text-weqaa-dark text-[11px] font-bold">${s.catLabel}</span>
+              <span class="text-[11px] font-semibold text-weqaa-gold">${s.sla}</span>
+            </div>
+            <h3 class="font-bold text-weqaa-dark group-hover:text-weqaa-primary transition mb-1.5">${s.title}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">${s.desc}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-weqaa-border/70 flex items-center justify-between text-xs font-semibold text-weqaa-primary">
+            <span>عرض تفاصيل الخدمة</span>
+            <span>←</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // تفعيل أزرار التصفية
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-weqaa-bg text-slate-700 hover:bg-weqaa-light transition';
+        });
+        btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-weqaa-dark text-white transition';
+        renderServices(btn.dataset.filter);
+      });
+    });
+
+    function openServiceModal(id) {
+      const s = servicesData.find(item => item.id === id);
+      if (!s) return;
+      document.getElementById('modal-service-title').textContent = s.title;
+      document.getElementById('modal-service-body').innerHTML = `
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-lg bg-weqaa-light text-weqaa-dark text-xs font-bold">${s.catLabel}</span>
+          <span class="px-3 py-1 rounded-lg bg-weqaa-goldLight text-weqaa-dark text-xs font-bold">زمن الإنجاز المستهدف: ${s.sla}</span>
+        </div>
+        <div>
+          <p class="font-bold text-weqaa-dark mb-1">وصف الخدمة</p>
+          <p class="text-slate-600 leading-relaxed">${s.desc}</p>
+        </div>
+        <div class="p-4 rounded-xl bg-weqaa-bg border border-weqaa-border">
+          <p class="font-bold text-weqaa-dark mb-1">المتطلبات الأساسية</p>
+          <p class="text-slate-600">${s.req}</p>
+        </div>
+      `;
+      const modal = document.getElementById('service-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeServiceModal() {
+      const modal = document.getElementById('service-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openSummaryModal() {
+      const modal = document.getElementById('summary-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSummaryModal() {
+      const modal = document.getElementById('summary-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==================== بيانات الشريحة 6: مؤشرات الأداء ====================
+    const kpiData = {
+      year1: {
+        cards: [
+          { label: 'تغطية التتبع الرقمي للعبوات', value: '65%', note: 'المستوردة والمصنعة محلياً' },
+          { label: 'تقليص زمن إصدار التراخيص', value: '55%', note: 'مقارنة بالإجراءات التقليدية' },
+          { label: 'نسبة امتثال نقاط البيع', value: '82%', note: 'عبر الجولات الذكية' },
+          { label: 'رضا المستفيدين عن المنصة', value: '85%', note: 'مؤشر تجربة المستفيد' }
+        ],
+        bars: [
+          { label: 'خفض تداول المبيدات غير المسجلة والمغشوشة', pct: 70 },
+          { label: 'الربط الآلي مع الجهات الحكومية والجمارك', pct: 80 },
+          { label: 'التزام المزارع بفترة التحريم (PHI)', pct: 68 }
+        ]
+      },
+      year3: {
+        cards: [
+          { label: 'تغطية التتبع الرقمي للعبوات', value: '100%', note: 'تغطية شاملة لكافة المنافذ والأسواق' },
+          { label: 'تقليص زمن إصدار التراخيص', value: '80%', note: 'أتمتة كاملة ومعالجة فورية' },
+          { label: 'نسبة امتثال نقاط البيع', value: '96%', note: 'رقابة استباقية ومستدامة' },
+          { label: 'رضا المستفيدين عن المنصة', value: '94%', note: 'تجربة رقمية رائدة' }
+        ],
+        bars: [
+          { label: 'خفض تداول المبيدات غير المسجلة والمغشوشة', pct: 95 },
+          { label: 'الربط الآلي مع الجهات الحكومية والجمارك', pct: 100 },
+          { label: 'التزام المزارع بفترة التحريم (PHI)', pct: 92 }
+        ]
+      }
+    };
+
+    function setKpiView(period, btnEl) {
+      if (btnEl) {
+        document.querySelectorAll('.kpi-toggle').forEach(b => {
+          b.className = 'kpi-toggle px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-weqaa-dark transition';
+        });
+        btnEl.className = 'kpi-toggle px-3.5 py-1.5 rounded-lg text-xs font-bold bg-weqaa-dark text-white transition';
+      }
+
+      const data = kpiData[period];
+      document.getElementById('kpi-cards-grid').innerHTML = data.cards.map(c => `
+        <div class="rounded-2xl border border-weqaa-border bg-weqaa-bg/50 p-5">
+          <p class="text-xs font-semibold text-slate-500 mb-2">${c.label}</p>
+          <p class="text-3xl font-bold text-weqaa-dark">${c.value}</p>
+          <p class="text-xs text-weqaa-primary mt-1.5">${c.note}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('kpi-bars-container').innerHTML = data.bars.map(b => `
+        <div>
+          <div class="flex items-center justify-between text-xs sm:text-sm font-semibold mb-1.5">
+            <span class="text-weqaa-dark">${b.label}</span>
+            <span class="text-weqaa-primary">${b.pct}%</span>
+          </div>
+          <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-weqaa-border">
+            <div class="h-full bg-gradient-to-l from-weqaa-primary to-weqaa-gold rounded-full transition-all duration-500" style="width: ${b.pct}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== وضع العرض التقديمي والتنقل ====================
+    const slides = Array.from(document.querySelectorAll('.slide-section'));
+    let currentSlideIdx = 0;
+
+    function showSlide(index) {
+      currentSlideIdx = Math.max(0, Math.min(slides.length - 1, index));
+      slides.forEach((s, idx) => {
+        s.classList.toggle('active-slide', idx === currentSlideIdx);
+      });
+      document.getElementById('slide-counter').textContent = `${currentSlideIdx + 1} / ${slides.length}`;
+      updateNavHighlight(currentSlideIdx);
+    }
+
+    function nextSlide() {
+      if (currentSlideIdx < slides.length - 1) showSlide(currentSlideIdx + 1);
+    }
+
+    function prevSlide() {
+      if (currentSlideIdx > 0) showSlide(currentSlideIdx - 1);
+    }
+
+    function togglePresentationMode(enable) {
+      document.body.classList.toggle('presentation-mode', enable);
+      if (enable) {
+        showSlide(currentSlideIdx);
+      } else {
+        slides[currentSlideIdx].scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function updateNavHighlight(activeIdx) {
+      document.querySelectorAll('.nav-pill').forEach((pill, idx) => {
+        if (idx === activeIdx) {
+          pill.className = 'nav-pill shrink-0 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-weqaa-dark text-white transition';
+        } else {
+          pill.className = 'nav-pill shrink-0 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-700 hover:bg-weqaa-light hover:text-weqaa-dark transition';
+        }
+      });
+    }
+
+    // التنقل عبر لوحة المفاتيح في وضع العرض التقديمي
+    document.addEventListener('keydown', (e) => {
+      if (!document.body.classList.contains('presentation-mode')) return;
+      if (e.key === 'ArrowLeft' || e.key === 'PageDown') nextSlide();
+      if (e.key === 'ArrowRight' || e.key === 'PageUp') prevSlide();
+      if (e.key === 'Escape') togglePresentationMode(false);
+    });
+
+    // تحديث الشريحة النشطة عند التمرير العادي
+    const observer = new IntersectionObserver((entries) => {
+      if (document.body.classList.contains('presentation-mode')) return;
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const idx = slides.indexOf(entry.target);
+          if (idx !== -1) {
+            currentSlideIdx = idx;
+            updateNavHighlight(idx);
+          }
+        }
+      });
+    }, { threshold: 0.4 });
+
+    slides.forEach(s => observer.observe(s));
+
+    // التهيئة الأولية
+    renderJourney(0);
+    renderServices('all');
+    setKpiView('year1');
+  </script>
+</body>
+</html>
